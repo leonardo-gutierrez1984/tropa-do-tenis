@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tropa do Tênis — Maquete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0a;--surface:#141414;--card:#1c1c1c;--card2:#252525;
+  --orange:#c85a1e;--gold:#c8a04a;
+  --text:#e8e0d0;--text2:#9a9080;--text3:#5a5248;
+  --green:#3a9a5a;--red:#c83a3a;
+  --ferro:#6a7a8a;--bronze:#a0622a;--prata:#8a9aaa;--ouro:#c8a04a;
+  --border:rgba(255,255,255,0.08);--bord2:rgba(200,90,30,0.35);
+}
+html,body{background:#111;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);min-height:100vh}
+
+/* PAGE */
+.page{display:flex;flex-direction:column;align-items:center;padding:20px 12px 40px}
+.page-title{font-size:13px;color:var(--text2);text-align:center;margin-bottom:16px;letter-spacing:0.5px}
+.page-title strong{color:var(--orange)}
+
+/* SCREEN NAV */
+.snav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px;max-width:420px;width:100%}
+.sb{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:all .15s;white-space:nowrap}
+.sb:hover,.sb.active{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* PHONE */
+.phone-wrap{background:#1a1a1a;border-radius:40px;padding:10px;border:2px solid #282828;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.phone{width:360px;height:720px;background:var(--bg);border-radius:30px;overflow:hidden;position:relative}
+
+/* SCREENS */
+.scr{display:none;flex-direction:column;height:720px;overflow:hidden}
+.scr.on{display:flex}
+
+/* STATUS */
+.sbar{background:#000;padding:10px 16px 5px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text);flex-shrink:0}
+
+/* HEADER */
+.hdr{background:var(--surface);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0}
+.hlogo{display:flex;align-items:center;gap:8px}
+.lcirc{width:30px;height:30px;border-radius:50%;background:var(--orange);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ltxt{font-size:16px;font-weight:800;color:var(--text);letter-spacing:.5px;line-height:1}
+.lsub{font-size:9px;color:var(--text2);line-height:1}
+
+/* SCROLL */
+.sc{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.sc::-webkit-scrollbar{width:3px}
+.sc::-webkit-scrollbar-thumb{background:var(--bord2);border-radius:3px}
+
+/* BOTTOM NAV */
+.bnav{background:var(--surface);border-top:1px solid var(--border);padding:7px 0 18px;display:flex;justify-content:space-around;flex-shrink:0}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px}
+.ni .ic{font-size:20px;color:var(--text3)}
+.ni .lb{font-size:10px;color:var(--text3);font-weight:600}
+.ni.on .ic,.ni.on .lb{color:var(--orange)}
+.ni.lk .ic,.ni.lk .lb{color:#2a2a2a}
+
+/* COMPONENTS */
+.card{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:12px;margin-bottom:10px}
+.card.acc{border-left:3px solid var(--orange)}
+.stitle{font-size:13px;font-weight:800;color:var(--text2);margin:14px 0 8px;display:flex;align-items:center;gap:8px;letter-spacing:.5px;text-transform:uppercase}
+.stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--card2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text2);flex-shrink:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.p-fe{background:rgba(106,122,138,.2);color:var(--ferro);border:1px solid rgba(106,122,138,.3)}
+.p-br{background:rgba(160,98,42,.2);color:var(--bronze);border:1px solid rgba(160,98,42,.3)}
+.p-pr{background:rgba(138,154,170,.2);color:var(--prata);border:1px solid rgba(138,154,170,.3)}
+.p-ou{background:rgba(200,160,74,.2);color:var(--ouro);border:1px solid rgba(200,160,74,.3)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sbox{background:var(--card);border-radius:8px;border:1px solid var(--border);padding:10px;text-align:center}
+.snum{font-size:28px;font-weight:900;color:var(--orange);line-height:1.1}
+.slbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.tabs{display:flex;background:var(--card);border-radius:8px;padding:3px;gap:2px;margin-bottom:12px;border:1px solid var(--border)}
+.tab{flex:1;text-align:center;padding:7px 4px;border-radius:6px;font-size:11px;font-weight:700;color:var(--text3);cursor:pointer}
+.tab.on{background:var(--orange);color:#fff}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn2{background:transparent;color:var(--orange);border:1px solid var(--orange);border-radius:8px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;width:100%;text-align:center}
+.fl{display:flex;align-items:center;gap:8px}
+.f1{flex:1}
+.sm{font-size:11px;color:var(--text3)}
+.mb8{margin-bottom:8px}
+.banner{background:var(--card2);border-radius:10px;border:1px solid var(--bord2);padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:12px;position:relative;overflow:hidden}
+.banner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)}
+.cstatus{margin-left:auto;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:700}
+.sp{background:rgba(200,90,30,.15);color:var(--orange);border:1px solid rgba(200,90,30,.3)}
+.sd{background:rgba(58,154,90,.15);color:var(--green);border:1px solid rgba(58,154,90,.3)}
+.sc2{background:rgba(200,160,74,.15);color:var(--gold);border:1px solid rgba(200,160,74,.3)}
+.rit{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-radius:8px;margin-bottom:6px;border:1px solid var(--border)}
+.rpos{font-size:20px;font-weight:900;color:var(--text2);width:22px;text-align:center}
+.r1{color:var(--gold)}.r2{color:#aab8c2}.r3{color:var(--bronze)}
+.rnum{font-size:17px;font-weight:900;color:var(--orange)}
+.rlbl{font-size:10px;color:var(--text3);text-align:right}
+.wbadge{display:inline-flex;align-items:center;gap:3px;background:rgba(58,154,90,.15);color:var(--green);border:1px solid rgba(58,154,90,.3);border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;margin-top:3px}
+.sbadge{background:var(--card2);border-radius:4px;padding:2px 6px;font-size:11px;color:var(--text2);border:1px solid var(--border)}
+.ndot{width:7px;height:7px;background:var(--orange);border-radius:50%;position:absolute;top:2px;right:2px}
+.finp{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--text);font-size:14px}
+.flbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block;font-weight:700}
+
+/* FEED */
+.fpost{background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:8px;padding:10px 12px 0}
+.pbody{padding:8px 12px 10px;font-size:13px;color:var(--text2);line-height:1.5}
+.pact{display:flex;gap:14px;padding:8px 12px;border-top:1px solid var(--border)}
+.pa{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text3);cursor:pointer}
+.cmt{border-top:1px solid var(--border);padding:8px 12px;background:rgba(0,0,0,.2)}
+.cmti{display:flex;gap:8px;margin-bottom:8px}
+.cav{width:26px;height:26px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--text2);flex-shrink:0;border:1px solid var(--border)}
+.cbub{background:var(--card2);border-radius:0 8px 8px 8px;padding:6px 10px;flex:1;border:1px solid var(--border)}
+.cname{font-size:10px;font-weight:800;color:var(--text2);margin-bottom:2px}
+.ctxt{font-size:12px;color:var(--text)}
+.cinrow{display:flex;gap:7px;align-items:center;margin-top:6px}
+.cin{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:7px 12px;font-size:12px;color:var(--text)}
+.csend{width:30px;height:30px;border-radius:50%;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.ares{background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.arh{background:var(--card2);padding:7px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.abadge{background:rgba(200,90,30,.15);color:var(--orange);border:1px solid rgba(200,90,30,.2);font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px;letter-spacing:.5px}
+.rbig{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px 6px}
+.rbp{text-align:center;flex:1}
+.rbn{font-size:12px;font-weight:700;margin-bottom:3px}
+.rbs{font-size:48px;font-weight:900;line-height:1}
+.rbl{font-size:10px;margin-top:2px;font-weight:800;letter-spacing:.5px}
+
+/* NOTICIA */
+.ntc{background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.nim{width:100%;height:68px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+.aib{position:absolute;top:5px;right:5px;background:rgba(200,90,30,.85);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px}
+.nb{padding:10px 12px}
+.nt{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+
+/* BRACKET */
+.brd{margin-bottom:12px}
+.brt{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
+.brm{background:var(--card);border-radius:8px;border:1px solid var(--border);margin-bottom:6px;overflow:hidden}
+.brp{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-size:12px}
+.brp+.brp{border-top:1px solid var(--border)}
+.brp.w{background:rgba(58,154,90,.08);color:var(--text);font-weight:700}
+.brp.l{color:var(--text2)}
+.brs{font-size:16px;font-weight:900}
+.brp.w .brs{color:var(--green)}
+.brp.l .brs{color:var(--red)}
+
+/* ADMIN */
+.ast{background:var(--card);border-radius:8px;border:1px solid var(--border);padding:10px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.aic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.aic.o{background:rgba(200,90,30,.15)}
+.aic.g{background:rgba(200,160,74,.15)}
+.aic.gr{background:rgba(58,154,90,.15)}
+.aic.r{background:rgba(200,58,58,.15)}
+.aac{background:var(--card);border-radius:8px;border:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:6px;cursor:pointer}
+.aab{background:var(--orange);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px}
+
+/* PROFILE */
+.phero{background:var(--surface);padding:18px 14px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid var(--border);flex-shrink:0}
+.pav{width:68px;height:68px;border-radius:50%;background:var(--card2);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--orange);margin-bottom:8px}
+
+/* PRIZE */
+.pcard{background:var(--card);border:1px solid rgba(200,160,74,.3);border-radius:12px;padding:14px;margin-bottom:10px;text-align:center}
+
+/* LOGIN */
+.lwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:28px 22px}
+.llogo{width:96px;height:96px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;border:3px solid var(--gold);margin-bottom:14px;font-size:40px}
+.ldiv{width:100%;height:1px;background:var(--border);margin:13px 0}
+
+/* FINALS LOCKED */
+.flk{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:32px 20px;text-align:center}
+.lkc{width:76px;height:76px;border-radius:50%;background:var(--card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:32px}
+
+/* PAGE NOTES */
+.pnotes{max-width:420px;width:100%;margin-top:22px;background:var(--card);border-radius:12px;border:1px solid var(--border);padding:14px 18px}
+.pnt{font-size:12px;font-weight:800;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.pni{display:flex;align-items:flex-start;gap:7px;margin-bottom:7px;font-size:12px;color:var(--text2);line-height:1.5}
+.pni .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="page-title">💀 <strong>Tropa do Tênis</strong> · Maquete do App · Use os botões para navegar entre as telas</div>
+
+<div class="snav">
+  <button class="sb active" onclick="go('login')">🔐 Login</button>
+  <button class="sb" onclick="go('home')">🏠 Home</button>
+  <button class="sb" onclick="go('ranking')">🏆 Ranking</button>
+  <button class="sb" onclick="go('confrontos')">⚔️ Confrontos</button>
+  <button class="sb" onclick="go('lancar')">📝 Lançar Placar</button>
+  <button class="sb" onclick="go('feed')">💬 Feed</button>
+  <button class="sb" onclick="go('noticias')">📰 Notícias</button>
+  <button class="sb" onclick="go('flocked')">🔒 Finals (inativo)</button>
+  <button class="sb" onclick="go('finals')">⚡ Finals (ativo)</button>
+  <button class="sb" onclick="go('perfil')">👤 Perfil</button>
+  <button class="sb" onclick="go('admin')">⚙️ Admin</button>
+  <button class="sb" onclick="go('premio')">🎁 Sorteio</button>
+</div>
+
+<div class="phone-wrap">
+<div class="phone">
+
+<!-- LOGIN -->
+<div class="scr on" id="s-login">
+  <div class="lwrap">
+    <div class="llogo">💀</div>
+    <div style="font-size:26px;font-weight:900;letter-spacing:2px;text-align:center">TROPA DO TÊNIS</div>
+    <div style="font-size:11px;color:var(--text2);text-align:center;letter-spacing:.5px;margin-bottom:22px">Clube Olímpico de Maringá</div>
+    <div style="width:100%">
+      <div style="margin-bottom:11px"><label class="flbl">Email</label><input class="finp" type="email" placeholder="seu@email.com"></div>
+      <div style="margin-bottom:16px"><label class="flbl">Senha</label><input class="finp" type="password" placeholder="••••••••"></div>
+      <button class="btn" style="margin-bottom:10px">▶ ENTRAR</button>
+      <div class="ldiv"></div>
+      <button class="btn2">CRIAR CONTA</button>
+      <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text3)">Sua conta será aprovada pelo administrador</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="scr" id="s-home">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr">
+    <div class="hlogo"><div class="lcirc">💀</div><div><div class="ltxt">Tropa do Tênis</div><div class="lsub">Clube Olímpico de Maringá</div></div></div>
+    <div style="position:relative;font-size:20px">🔔<div class="ndot"></div></div>
+  </div>
+  <div class="sc">
+    <div class="banner">
+      <div style="font-size:24px">⚡</div>
+      <div>
+        <div style="font-size:10px;color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.5px">Temporada 1 — Maio 2026</div>
+        <div style="font-size:13px;font-weight:700">3 semanas restantes</div>
+        <div style="font-size:11px;color:var(--text2)">2 jogos pendentes para você</div>
+      </div>
+    </div>
+    <div class="stitle">Seu desempenho</div>
+    <div class="sgrid">
+      <div class="sbox"><div class="snum">12</div><div class="slbl">Vitórias</div></div>
+      <div class="sbox"><div class="snum" style="color:var(--red)">4</div><div class="slbl">Derrotas</div></div>
+      <div class="sbox"><div class="snum">847</div><div class="slbl">Pontos</div></div>
+      <div class="sbox"><div class="snum" style="color:var(--gold)">3º</div><div class="slbl">Ranking Prata</div></div>
+    </div>
+    <div class="stitle">Próximos confrontos</div>
+    <div class="fl mb8" style="background:var(--card);border-radius:8px;border:1px solid var(--border);padding:10px 12px"><div class="av">RC</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Ricardo Costa</div><div class="sm">Prazo: 31 mai</div></div><div class="cstatus sp">Pendente</div></div>
+    <div class="fl mb8" style="background:var(--card);border-radius:8px;border:1px solid var(--border);padding:10px 12px"><div class="av">MF</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Marcos Ferreira</div><div class="sm">Prazo: 31 mai</div></div><div class="cstatus sp">Pendente</div></div>
+    <div class="stitle">Prêmio de hoje</div>
+    <div class="pcard">
+      <div style="font-size:30px;margin-bottom:6px">🏆</div>
+      <div style="font-size:20px;font-weight:900;color:var(--gold);letter-spacing:2px">Kit Esportivo Wilson</div>
+      <div style="font-size:11px;color:var(--text2);margin:3px 0">Patrocinador: Esporte Total Maringá</div>
+      <div style="font-size:28px;font-weight:900;color:var(--gold);margin:6px 0">19:00</div>
+      <div style="font-size:11px;color:var(--text3)">Sorteio às 19h · Todos concorrem</div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni on"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div class="scr" id="s-ranking">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc">💀</div><div><div class="ltxt">Ranking</div><div class="lsub">Temporada 1 — Maio 2026</div></div></div></div>
+  <div class="sc" style="padding-top:8px">
+    <div class="tabs"><div class="tab">Ferro</div><div class="tab">Bronze</div><div class="tab on">Prata</div><div class="tab">Ouro</div></div>
+    <div class="fl mb8"><span class="pill p-pr">Categoria Prata</span><span class="sm" style="margin-left:auto">32 jogadores</span></div>
+    <div class="rit"><div class="rpos r1">1</div><div class="av" style="border-color:var(--gold)">AS</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">André Santos</div><div style="font-size:11px;color:var(--text2)">16V · 2D · 88%</div></div><div style="text-align:right"><div class="rnum">1240</div><div class="rlbl">pts</div></div></div>
+    <div class="rit"><div class="rpos r2">2</div><div class="av">PL</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Pedro Lima</div><div style="font-size:11px;color:var(--text2)">14V · 3D · 82%</div></div><div style="text-align:right"><div class="rnum">1180</div><div class="rlbl">pts</div></div></div>
+    <div class="rit" style="border-color:rgba(200,90,30,.4)"><div class="rpos r3">3</div><div class="av" style="border-color:var(--orange)">CM</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Carlos Mendes (você)</div><div style="font-size:11px;color:var(--text2)">12V · 4D · 75%</div></div><div style="text-align:right"><div class="rnum" style="color:var(--gold)">847</div><div class="rlbl" style="color:var(--gold)">pts</div></div></div>
+    <div class="rit"><div class="rpos">4</div><div class="av">RC</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Ricardo Costa</div><div style="font-size:11px;color:var(--text2)">11V · 5D · 69%</div></div><div style="text-align:right"><div class="rnum">820</div><div class="rlbl">pts</div></div></div>
+    <div class="rit"><div class="rpos">5</div><div class="av">MF</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Marcos Ferreira</div><div style="font-size:11px;color:var(--text2)">10V · 5D · 67%</div></div><div style="text-align:right"><div class="rnum">790</div><div class="rlbl">pts</div></div></div>
+    <div class="rit"><div class="rpos">6</div><div class="av">FO</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Felipe Oliveira</div><div style="font-size:11px;color:var(--text2)">9V · 7D · 56%</div></div><div style="text-align:right"><div class="rnum">710</div><div class="rlbl">pts</div></div></div>
+    <div class="rit"><div class="rpos">7</div><div class="av">GR</div><div class="f1" style="margin-left:4px"><div style="font-size:13px;font-weight:700">Gabriel Reis</div><div style="font-size:11px;color:var(--text2)">9V · 8D · 53%</div></div><div style="text-align:right"><div class="rnum">685</div><div class="rlbl">pts</div></div></div>
+    <div style="text-align:center;padding:8px 0;font-size:11px;color:var(--text3)">⬆ Top 4 sobem de categoria &nbsp;·&nbsp; ⬇ Últimos 4 descem</div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni on"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- CONFRONTOS -->
+<div class="scr" id="s-confrontos">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc">💀</div><div><div class="ltxt">Meus Confrontos</div><div class="lsub">Maio 2026</div></div></div></div>
+  <div class="sc">
+    <div class="tabs"><div class="tab on">Este mês</div><div class="tab">Histórico</div></div>
+    <div class="stitle">Pendentes</div>
+    <div class="card acc mb8">
+      <div class="fl mb8"><div class="av" style="border-color:var(--orange)">RC</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">vs Ricardo Costa</div><div class="sm">Prazo: 31 de maio</div></div><div class="cstatus sp">Agendar</div></div>
+      <button class="btn" style="font-size:13px;padding:10px;letter-spacing:.5px">✏️ Lançar Resultado</button>
+    </div>
+    <div class="card acc mb8">
+      <div class="fl mb8"><div class="av" style="border-color:var(--orange)">MF</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">vs Marcos Ferreira</div><div class="sm">Prazo: 31 de maio</div></div><div class="cstatus sp">Agendar</div></div>
+      <button class="btn" style="font-size:13px;padding:10px;letter-spacing:.5px">✏️ Lançar Resultado</button>
+    </div>
+    <div class="stitle">Aguardando confirmação</div>
+    <div class="card mb8"><div class="fl"><div class="av">FO</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">vs Felipe Oliveira</div><div class="sm">Você lançou: 6–3, 6–2 (Vitória)</div></div><div class="cstatus sc2">Aguardando</div></div></div>
+    <div class="stitle">Concluídos</div>
+    <div class="card mb8"><div class="fl"><div class="av">JS</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">vs João Silva</div><div class="sm">6–3, 6–4 · Vitória · 12 mai</div></div><div class="cstatus sd">✓ Confirmado</div></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- LANÇAR RESULTADO -->
+<div class="scr" id="s-lancar">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;color:var(--text2);cursor:pointer" onclick="go('confrontos')">←</span><div class="ltxt">Lançar Resultado</div></div></div>
+  <div class="sc">
+    <div class="card mb8">
+      <div style="display:flex;justify-content:center;gap:22px;padding:8px 0">
+        <div style="text-align:center"><div class="av" style="margin:0 auto;width:46px;height:46px;font-size:14px">CM</div><div style="font-size:12px;font-weight:700;margin-top:5px">Você</div><div class="pill p-pr" style="margin-top:4px">Prata</div></div>
+        <div style="font-size:22px;font-weight:900;color:var(--text3);align-self:center">VS</div>
+        <div style="text-align:center"><div class="av" style="margin:0 auto;width:46px;height:46px;font-size:14px">RC</div><div style="font-size:12px;font-weight:700;margin-top:5px">Ricardo Costa</div><div class="pill p-pr" style="margin-top:4px">Prata</div></div>
+      </div>
+    </div>
+    <div class="card mb8">
+      <div style="font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">1º Set</div>
+      <div style="display:flex;gap:12px;align-items:flex-end">
+        <div class="f1"><label class="flbl">Seus games</label><input class="finp" type="number" placeholder="0–7" style="text-align:center;font-size:20px;font-weight:900"></div>
+        <div style="font-size:22px;font-weight:900;color:var(--text3);padding-bottom:10px">×</div>
+        <div class="f1"><label class="flbl">Games dele</label><input class="finp" type="number" placeholder="0–7" style="text-align:center;font-size:20px;font-weight:900"></div>
+      </div>
+    </div>
+    <div class="card mb8">
+      <div style="font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">2º Set</div>
+      <div style="display:flex;gap:12px;align-items:flex-end">
+        <div class="f1"><label class="flbl">Seus games</label><input class="finp" type="number" placeholder="0–7" style="text-align:center;font-size:20px;font-weight:900"></div>
+        <div style="font-size:22px;font-weight:900;color:var(--text3);padding-bottom:10px">×</div>
+        <div class="f1"><label class="flbl">Games dele</label><input class="finp" type="number" placeholder="0–7" style="text-align:center;font-size:20px;font-weight:900"></div>
+      </div>
+    </div>
+    <div class="card mb8" style="border:1px dashed var(--border)">
+      <div style="font-size:12px;font-weight:800;color:var(--text3);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">3º Set (se houver)</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="f1"><input class="finp" type="number" placeholder="—" style="text-align:center;font-size:20px;font-weight:900;opacity:.4"></div>
+        <div style="font-size:22px;font-weight:900;color:var(--text3)">×</div>
+        <div class="f1"><input class="finp" type="number" placeholder="—" style="text-align:center;font-size:20px;font-weight:900;opacity:.4"></div>
+      </div>
+    </div>
+    <div style="background:rgba(200,58,58,.08);border:1px solid rgba(200,58,58,.2);border-radius:8px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px;flex-shrink:0">⚠️</span>
+      <div style="font-size:12px;color:var(--text2)">Declarar <strong style="color:var(--red)">W.O.</strong>: use apenas se o adversário não compareceu e a tolerância expirou.</div>
+    </div>
+    <button class="btn">📤 ENVIAR RESULTADO</button>
+  </div>
+</div>
+
+<!-- FEED -->
+<div class="scr" id="s-feed">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc">💀</div><div><div class="ltxt">Comunidade</div><div class="lsub">Tropa do Tênis</div></div></div><span style="font-size:20px;color:var(--orange);cursor:pointer">✏️</span></div>
+  <div class="sc">
+    <!-- AUTO RESULT POST -->
+    <div class="ares">
+      <div class="arh">
+        <span style="font-size:14px">🎾</span>
+        <span style="font-size:11px;color:var(--text2);font-weight:700">Resultado confirmado</span>
+        <div class="abadge">AUTOMÁTICO</div>
+        <span style="font-size:10px;color:var(--text3);margin-left:auto">há 1h · Prata</span>
+      </div>
+      <div class="rbig">
+        <div class="rbp"><div class="av" style="margin:0 auto;border-color:var(--green)">AS</div><div class="rbn">André Santos</div><div class="rbs" style="color:var(--green)">2</div><div class="rbl" style="color:var(--green)">🏆 VENCEDOR</div></div>
+        <div style="font-size:20px;font-weight:900;color:var(--text3)">×</div>
+        <div class="rbp"><div class="av" style="margin:0 auto">PL</div><div class="rbn" style="color:var(--text2)">Pedro Lima</div><div class="rbs" style="color:var(--red)">1</div><div class="rbl" style="color:var(--text3)">derrota</div></div>
+      </div>
+      <div style="display:flex;gap:6px;justify-content:center;padding:0 12px 12px">
+        <div class="sbadge">6–4</div><div class="sbadge">3–6</div><div class="sbadge">7–5</div>
+      </div>
+      <div class="pact">
+        <div class="pa" style="color:var(--orange)">❤️ <span>18</span></div>
+        <div class="pa">💬 <span style="margin-left:3px">5 comentários</span></div>
+        <div class="pa">🏆 <span style="margin-left:3px">Boa!</span></div>
+      </div>
+      <div class="cmt">
+        <div class="cmti"><div class="cav">MF</div><div class="cbub"><div class="cname">Marcos Ferreira</div><div class="ctxt">Que jogo! Aquele 3º set foi insano 🔥</div></div></div>
+        <div class="cmti"><div class="cav">RC</div><div class="cbub"><div class="cname">Ricardo Costa</div><div class="ctxt">Pedro tá melhorando muito 👏</div></div></div>
+        <div class="cinrow"><div class="av" style="width:28px;height:28px;font-size:10px;flex-shrink:0">CM</div><input class="cin" placeholder="Adicionar comentário..."><button class="csend">➤</button></div>
+      </div>
+    </div>
+    <!-- PRIZE POST -->
+    <div class="fpost">
+      <div class="phead"><div class="av" style="width:32px;height:32px;font-size:12px;background:rgba(200,160,74,.2);border-color:var(--gold)">🏆</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700;color:var(--gold)">Sorteio do Dia</div><div class="sm">hoje às 19:00</div></div></div>
+      <div class="pbody"><div style="background:rgba(200,160,74,.08);border:1px solid rgba(200,160,74,.2);border-radius:8px;padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:7px"><div style="font-size:22px">🎾</div><div><div style="font-size:13px;font-weight:800;color:var(--gold)">Kit Esportivo Wilson</div><div class="sm">Por: Esporte Total Maringá</div></div></div><div style="font-size:12px;color:var(--text2)">Ganhador: <strong style="color:var(--text)">🎉 Carlos Mendes</strong></div></div>
+      <div class="pact"><div class="pa">❤️ <span>42</span></div><div class="pa">💬 <span style="margin-left:3px">11</span></div></div>
+      <div class="cmt"><div class="cmti"><div class="cav">FO</div><div class="cbub"><div class="cname">Felipe Oliveira</div><div class="ctxt">Vai lá Carlos!! 🏆</div></div></div><div class="cinrow"><div class="av" style="width:28px;height:28px;font-size:10px;flex-shrink:0">CM</div><input class="cin" placeholder="Adicionar comentário..."><button class="csend">➤</button></div></div>
+    </div>
+    <!-- TEXT POST -->
+    <div class="fpost">
+      <div class="phead"><div class="av" style="width:32px;height:32px;font-size:11px">MF</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Marcos Ferreira</div><div class="sm">há 5h · <span class="pill p-br" style="padding:1px 5px;font-size:9px">Bronze</span></div></div></div>
+      <div class="pbody">Alguém quer treinar amanhã cedo na quadra 3? 🎾</div>
+      <div class="pact"><div class="pa">❤️ <span>7</span></div><div class="pa">💬 <span style="margin-left:3px">3</span></div></div>
+      <div class="cmt"><div class="cmti"><div class="cav">GR</div><div class="cbub"><div class="cname">Gabriel Reis</div><div class="ctxt">Eu topo! Que horas?</div></div></div><div class="cinrow"><div class="av" style="width:28px;height:28px;font-size:10px;flex-shrink:0">CM</div><input class="cin" placeholder="Adicionar comentário..."><button class="csend">➤</button></div></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni on"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- NOTICIAS -->
+<div class="scr" id="s-noticias">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc">💀</div><div><div class="ltxt">Notícias</div><div class="lsub">ATP · WTA · Grand Slams</div></div></div><span style="font-size:10px;color:var(--orange);font-weight:800;border:1px solid var(--orange);padding:3px 6px;border-radius:4px">IA</span></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:7px;background:rgba(200,90,30,.08);border:1px solid rgba(200,90,30,.2);border-radius:8px;padding:8px 10px;margin-bottom:12px">
+      <span style="font-size:16px">🤖</span>
+      <span style="font-size:11px;color:var(--text2)">Curadoria automática por IA · 3x ao dia · Toque para ler no site original</span>
+    </div>
+    <div class="ntc"><div class="nim">🎾<div class="aib">IA</div></div><div class="nb"><div class="nt">Sinner domina Roland Garros e avança às quartas de final</div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--text2)">ATP · há 2h · ESPN</span><span style="font-size:10px;color:var(--orange);font-weight:700">Ler mais ↗</span></div></div></div>
+    <div class="ntc"><div class="nim">🏆<div class="aib">IA</div></div><div class="nb"><div class="nt">Swiatek vence em sets diretos e mantém liderança do ranking WTA</div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--text2)">WTA · há 4h · UOL</span><span style="font-size:10px;color:var(--orange);font-weight:700">Ler mais ↗</span></div></div></div>
+    <div class="ntc"><div class="nim">📊<div class="aib">IA</div></div><div class="nb"><div class="nt">Brasileiros no tênis mundial — onde estamos no ranking ATP?</div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--text2)">Curiosidade · há 6h</span><span style="font-size:10px;color:var(--orange);font-weight:700">Ler mais ↗</span></div></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni on"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- FINALS INATIVO -->
+<div class="scr" id="s-flocked">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc" style="background:var(--card2);border-color:var(--border)">💀</div><div><div class="ltxt" style="color:var(--text3)">Finals</div><div class="lsub">Disponível em breve</div></div></div></div>
+  <div class="flk">
+    <div class="lkc">🔒</div>
+    <div style="font-size:22px;font-weight:900;color:var(--text3);margin-bottom:8px;letter-spacing:1px">FINALS BLOQUEADO</div>
+    <div style="font-size:13px;color:var(--text3);line-height:1.6;max-width:240px">O Finals será ativado pelo admin ao encerrar a fase regular da temporada.</div>
+    <div style="margin-top:22px;background:var(--card);border-radius:10px;border:1px solid var(--border);padding:16px;width:100%;text-align:center">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Fase regular termina em</div>
+      <div style="font-size:32px;font-weight:900;color:var(--text2)">12 dias</div>
+      <div style="font-size:11px;color:var(--text3)">31 de maio de 2026</div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni lk"><div class="ic">🔒</div><div class="lb">Finals</div></div>
+  </div>
+</div>
+
+<!-- FINALS ATIVO -->
+<div class="scr" id="s-finals">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc" style="background:rgba(200,160,74,.3);border-color:var(--gold)">💀</div><div><div class="ltxt" style="color:var(--gold)">Finals 2026</div><div class="lsub">Categoria Prata · Em andamento</div></div></div></div>
+  <div class="sc">
+    <div style="background:rgba(200,160,74,.08);border:1px solid rgba(200,160,74,.3);border-radius:10px;padding:12px;margin-bottom:12px;text-align:center">
+      <div style="font-size:19px;font-weight:900;color:var(--gold);letter-spacing:2px">FINALS — CATEGORIA PRATA</div>
+      <div style="font-size:11px;color:var(--text2)">16 melhores · Mata-mata</div>
+    </div>
+    <div class="tabs" style="margin-bottom:12px"><div class="tab on">Prata</div><div class="tab">Bronze</div><div class="tab">Ferro</div><div class="tab">Ouro</div></div>
+    <div class="brd"><div class="brt">⚡ Semifinal</div>
+      <div class="brm"><div class="brp w"><span>1. André Santos</span><span class="brs">2</span></div><div class="brp l"><span>4. Ricardo Costa</span><span class="brs">0</span></div></div>
+      <div class="brm"><div class="brp l"><span>2. Pedro Lima</span><span class="brs" style="color:var(--text3)">—</span></div><div class="brp" style="border-left:2px solid var(--orange)"><span style="color:var(--text)">3. Carlos Mendes</span><span style="font-size:12px;font-weight:800;color:var(--orange)">▶ AO VIVO</span></div></div>
+    </div>
+    <div class="brd"><div class="brt">🏆 Final</div>
+      <div class="brm"><div class="brp l"><span>1. André Santos</span><span class="brs" style="color:var(--text3)">—</span></div><div class="brp l"><span>A definir</span><span class="brs" style="color:var(--text3)">—</span></div></div>
+    </div>
+    <div class="brd"><div class="brt">Quartas de final</div>
+      <div class="brm"><div class="brp w"><span>1. André Santos</span><span class="brs">2</span></div><div class="brp l"><span>8. Lucas Barbosa</span><span class="brs">0</span></div></div>
+      <div class="brm"><div class="brp w"><span>4. Ricardo Costa</span><span class="brs">2</span></div><div class="brp l"><span>5. Marcos Ferreira</span><span class="brs">1</span></div></div>
+      <div class="brm"><div class="brp w"><span>2. Pedro Lima</span><span class="brs">2</span></div><div class="brp l"><span>7. Gabriel Reis</span><span class="brs">0</span></div></div>
+      <div class="brm"><div class="brp w"><span>3. Carlos Mendes</span><span class="brs">2</span></div><div class="brp l"><span>6. Felipe Oliveira</span><span class="brs">1</span></div></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni on"><div class="ic">⚡</div><div class="lb">Finals</div></div>
+  </div>
+</div>
+
+<!-- PERFIL -->
+<div class="scr" id="s-perfil">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="phero">
+    <div class="pav">CM</div>
+    <div style="font-size:20px;font-weight:900;letter-spacing:1px">Carlos Mendes</div>
+    <div style="margin-top:4px"><span class="pill p-pr">Categoria Prata</span></div>
+    <div style="font-size:12px;color:var(--text2);margin-top:4px">3º lugar · Temporada 1 · 2026</div>
+  </div>
+  <div class="sc">
+    <div class="sgrid" style="margin-top:4px">
+      <div class="sbox"><div class="snum">847</div><div class="slbl">Pontos</div></div>
+      <div class="sbox"><div class="snum">75%</div><div class="slbl">Aproveitamento</div></div>
+      <div class="sbox"><div class="snum" style="color:var(--green)">12</div><div class="slbl">Vitórias</div></div>
+      <div class="sbox"><div class="snum" style="color:var(--red)">4</div><div class="slbl">Derrotas</div></div>
+    </div>
+    <div class="stitle">H2H — Cabeça a cabeça</div>
+    <div class="card mb8">
+      <div class="fl mb8"><div class="av">AS</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">André Santos</div><div class="sm">3 jogos</div></div><div style="font-size:16px;font-weight:900;color:var(--red)">1 × 2</div></div>
+      <div class="fl"><div class="av">RC</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Ricardo Costa</div><div class="sm">2 jogos</div></div><div style="font-size:16px;font-weight:900;color:var(--green)">2 × 0</div></div>
+    </div>
+    <div class="stitle">Histórico de partidas</div>
+    <div style="background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden">
+      <div style="background:var(--card2);padding:6px 12px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border)"><span style="font-size:10px;color:var(--text3)">vs João Silva</span><span style="font-size:10px;color:var(--text3)">12 mai</span></div>
+      <div style="padding:12px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="flex:1;text-align:center"><div class="av" style="margin:0 auto;border-color:var(--green)">CM</div><div style="font-size:12px;margin-top:4px">Você</div><div style="font-size:28px;font-weight:900;color:var(--green)">2</div><div class="wbadge">Vitória</div></div>
+          <div style="font-size:16px;font-weight:900;color:var(--text3)">×</div>
+          <div style="flex:1;text-align:center"><div class="av" style="margin:0 auto">JS</div><div style="font-size:12px;color:var(--text2);margin-top:4px">João Silva</div><div style="font-size:28px;font-weight:900;color:var(--red)">0</div></div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:center;margin-top:6px"><div class="sbadge">6–3</div><div class="sbadge">6–4</div></div>
+      </div>
+    </div>
+    <button class="btn2">⚙️ Configurações da conta</button>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni on"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="scr" id="s-admin">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc" style="background:var(--gold)">⚙️</div><div><div class="ltxt">Painel Admin</div><div class="lsub">Tropa do Tênis</div></div></div></div>
+  <div class="sc">
+    <div class="stitle">Pendências</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div class="ast"><div class="aic o">👤</div><div><div style="font-size:11px;color:var(--text2)">Cadastros</div><div style="font-size:20px;font-weight:900">3</div></div></div>
+      <div class="ast"><div class="aic r">⚠️</div><div><div style="font-size:11px;color:var(--text2)">Contestações</div><div style="font-size:20px;font-weight:900">1</div></div></div>
+      <div class="ast"><div class="aic g">💰</div><div><div style="font-size:11px;color:var(--text2)">PIX Pendente</div><div style="font-size:20px;font-weight:900">7</div></div></div>
+      <div class="ast"><div class="aic gr">👥</div><div><div style="font-size:11px;color:var(--text2)">Ativos</div><div style="font-size:20px;font-weight:900">187</div></div></div>
+    </div>
+    <div class="stitle">Ações</div>
+    <div class="aac"><span style="font-size:18px">✅</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Aprovar cadastros</span><span class="aab">3</span><span style="color:var(--text3);margin-left:4px">›</span></div>
+    <div class="aac"><span style="font-size:18px">🎲</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Sortear confrontos do mês</span><span style="color:var(--text3)">›</span></div>
+    <div class="aac"><span style="font-size:18px">⚠️</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Resolver contestação</span><span class="aab">1</span><span style="color:var(--text3);margin-left:4px">›</span></div>
+    <div class="aac"><span style="font-size:18px">💰</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Registrar pagamentos PIX</span><span class="aab">7</span><span style="color:var(--text3);margin-left:4px">›</span></div>
+    <div class="aac"><span style="font-size:18px">🎁</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Cadastrar prêmio do dia</span><span style="color:var(--text3)">›</span></div>
+    <div class="aac"><span style="font-size:18px">⚡</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Ativar Finals</span><span style="color:var(--text3)">›</span></div>
+    <div class="aac"><span style="font-size:18px">↕️</span><span style="flex:1;font-size:13px;font-weight:700;margin-left:4px">Promover / Rebaixar jogador</span><span style="color:var(--text3)">›</span></div>
+  </div>
+</div>
+
+<!-- SORTEIO -->
+<div class="scr" id="s-premio">
+  <div class="sbar"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="hdr"><div class="hlogo"><div class="lcirc" style="background:rgba(200,160,74,.3);border-color:var(--gold)">🏆</div><div><div class="ltxt" style="color:var(--gold)">Sorteio Diário</div><div class="lsub">19 mai 2026</div></div></div></div>
+  <div class="sc">
+    <div style="text-align:center;padding:18px 0">
+      <div style="font-size:50px;margin-bottom:10px">🎾</div>
+      <div style="font-size:24px;font-weight:900;color:var(--gold);letter-spacing:2px">KIT ESPORTIVO WILSON</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">Patrocinador: Esporte Total Maringá</div>
+      <div style="margin:18px 0;background:var(--card);border-radius:12px;border:1px solid rgba(200,160,74,.3);padding:18px">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">Ganhador de hoje</div>
+        <div class="av" style="width:54px;height:54px;font-size:18px;margin:0 auto 8px;border:2px solid var(--gold)">CM</div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:1px">🎉 Carlos Mendes</div>
+        <div class="pill p-pr" style="margin-top:6px;display:inline-block">Categoria Prata</div>
+      </div>
+      <div style="font-size:11px;color:var(--text3)">Sorteado às 19:00 entre 187 jogadores ativos</div>
+    </div>
+    <div class="stitle">Últimos prêmios</div>
+    <div class="card mb8"><div class="fl"><div style="font-size:20px">🎁</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Raquete Head Speed</div><div class="sm">18 mai · Pedro Lima · TennisShop</div></div></div></div>
+    <div class="card mb8"><div class="fl"><div style="font-size:20px">🎁</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Caixa de bolas Babolat</div><div class="sm">17 mai · André Santos · Academia Pro</div></div></div></div>
+    <div class="card mb8"><div class="fl"><div style="font-size:20px">🎁</div><div class="f1" style="margin-left:8px"><div style="font-size:13px;font-weight:700">Voucher jantar para 2</div><div class="sm">16 mai · Marcos Ferreira · Restaurante Dom</div></div></div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="go('home')"><div class="ic">🏠</div><div class="lb">Início</div></div>
+    <div class="ni" onclick="go('ranking')"><div class="ic">🏆</div><div class="lb">Ranking</div></div>
+    <div class="ni" onclick="go('feed')"><div class="ic">💬</div><div class="lb">Comunidade</div></div>
+    <div class="ni" onclick="go('noticias')"><div class="ic">📰</div><div class="lb">Notícias</div></div>
+    <div class="ni" onclick="go('perfil')"><div class="ic">👤</div><div class="lb">Perfil</div></div>
+  </div>
+</div>
+
+</div><!-- /phone -->
+</div><!-- /phone-wrap -->
+
+<!-- NOTAS -->
+<div class="pnotes">
+  <div class="pnt">Sobre esta maquete</div>
+  <div class="pni"><div class="dot"></div><span>Esta é uma <strong style="color:var(--text)">maquete visual</strong> — representa o design do app, não o produto final.</span></div>
+  <div class="pni"><div class="dot"></div><span>Categorias: <span class="pill p-fe">Ferro</span> &nbsp;<span class="pill p-br">Bronze</span> &nbsp;<span class="pill p-pr">Prata</span> &nbsp;<span class="pill p-ou">Ouro</span></span></div>
+  <div class="pni"><div class="dot"></div><span>O Finals fica bloqueado na fase regular e é ativado pelo admin quando chegar a hora.</span></div>
+  <div class="pni"><div class="dot"></div><span>Todo resultado confirmado vira post automático no feed com comentários abertos.</span></div>
+  <div class="pni"><div class="dot"></div><span>Notícias de tênis (ATP/WTA) publicadas automaticamente por IA 3x ao dia.</span></div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+var screens = ['login','home','ranking','confrontos','lancar','feed','noticias','flocked','finals','perfil','admin','premio'];
+function go(id) {
+  screens.forEach(function(s) {
+    var el = document.getElementById('s-' + s);
+    if (el) el.classList.remove('on');
+  });
+  document.querySelectorAll('.sb').forEach(function(b) { b.classList.remove('active'); });
+  var target = document.getElementById('s-' + id);
+  if (target) target.classList.add('on');
+  var map = {login:0,home:1,ranking:2,confrontos:3,lancar:4,feed:5,noticias:6,flocked:7,finals:8,perfil:9,admin:10,premio:11};
+  var btns = document.querySelectorAll('.sb');
+  if (map[id] !== undefined && btns[map[id]]) btns[map[id]].classList.add('active');
+}
+</script>
+</body>
+</html>
